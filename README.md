@@ -107,7 +107,6 @@ npm run claim-data -- your@email.com
 - **Gemini key rejected or limit reached**: check `GEMINI_API_KEY`; the free tier has per-minute limits.
 - **Frontend cannot reach the backend**: make sure the backend terminal is still running.
 
-> Never share or upload your `.env` file. It is listed in `.gitignore`.
 
 ---
 
@@ -122,6 +121,3 @@ npm run claim-data -- your@email.com
 `User`, `Subject`, `Note`, `Task` and `Quiz` collections. Every study document has a required, indexed `userId`.
 
 ---
-
-## License
-Add a license of your choice (for example MIT) before sharing the code publicly.
