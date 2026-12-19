@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
-import { Menu, X, LogOut, Info, Mail } from "lucide-react";
+import { Menu, LogOut, Info, Mail } from "lucide-react";
 import { ThemeIconButton } from "./theme";
 
 export const Brand = ({ to = "/" }) => (
@@ -65,7 +65,6 @@ export function AppShell({ links, user, logout, children }) {
       <aside className="side" id="sidebar" aria-label="Main navigation">
         <div className="side-head">
           <Brand />
-          <button className="ico side-close" onClick={() => setOpen(false)} aria-label="Close menu"><X size={20} /></button>
         </div>
         <nav>
           {links.map(([to, label, Icon]) => (
