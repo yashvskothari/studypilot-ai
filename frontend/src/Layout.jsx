@@ -38,7 +38,14 @@ export function AppShell({ links, user, logout, children }) {
   const [open, setOpen] = useState(false); // mobile drawer
   const { pathname } = useLocation();
 
-  useEffect(() => { setOpen(false); }, [pathname]);
+  // Close the mobile drawer whenever the route changes.
+  // Adjusting state during render (instead of in an effect) avoids a cascading extra render.
+  const [prevPath, setPrevPath] = useState(pathname);
+  if (prevPath !== pathname) {
+    setPrevPath(pathname);
+    setOpen(false);
+  }
+
   useEffect(() => {
     const onKey = (e) => { if (e.key === "Escape") setOpen(false); };
     window.addEventListener("keydown", onKey);
